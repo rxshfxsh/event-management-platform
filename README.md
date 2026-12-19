@@ -117,4 +117,4 @@ Potential improvements include:
   before public deployment.
 
 Ticket pricing and quantity fields are included in event configuration.
-The application does not implement payment processing.ß
+The application does not implement payment processing.
