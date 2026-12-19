@@ -1,0 +1,17 @@
+# Installed dependencies
+node_modules/
+
+# Local database files
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# Private configuration
+.env
+.env.*
+!.env.example
+
+# Logs and macOS files
+*.log
+.DS_Store

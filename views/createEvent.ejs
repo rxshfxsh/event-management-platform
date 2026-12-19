@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= event ? 'Edit Event' : 'Create Event' %></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<!-- REFERENCES: https://www.w3schools.com/bootstrap5/ 
+    https://ejs.co/#docs
+    https://blog.logrocket.com/how-to-use-ejs-template-node-js-application/
+-->
+<!-- start of my code -->
+<body class="bg-light text-white">
+
+  <!-- this is the container for the create event form -->
+  <div class="container mt-5 p-5 rounded-4 shadow" style="max-width: 800px; background-color: #1e1e2f;">
+    <h1 class="text-center mb-4"><%= event ? 'Edit Event' : 'Create Event' %></h1>
+
+    <!-- form method based on whether the organiser wants to edit or create a new event -->
+    <form method="POST" action="<%= event ? '/organiser/edit/' + event.id : '/organiser/create' %>">
+      
+      <!-- event title input -->
+      <div class="mb-3">
+        <label for="title" class="form-label">Event Title</label>
+        <input type="text" class="form-control bg-light text-dark border-secondary" name="title" id="title" value="<%= event ? event.title : '' %>" required>
+      </div>
+
+      <!-- input for event description -->
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control bg-light text-dark border-secondary" name="description" id="description" rows="4" required><%= event ? event.description : '' %></textarea>
+      </div>
+
+      <!-- input for event capacity -->
+      <div class="mb-3">
+        <label for="capacity" class="form-label">Capacity</label>
+        <input type="number" class="form-control bg-light text-dark border-secondary" name="capacity" id="capacity" value="<%= event ? event.capacity : '' %>" required>
+      </div>
+
+      <!-- input for event date -->
+      <div class="mb-3">
+        <label for="event_date" class="form-label">Event Date</label>
+        <input type="date" class="form-control bg-light text-dark border-secondary" name="event_date" id="event_date" value="<%= event ? event.event_date : '' %>" required>
+      </div>
+
+      <!-- input for the status (draft/published) -->
+      <div class="mb-3">
+        <label for="status" class="form-label">Status</label>
+        <select class="form-select bg-light text-dark border-secondary" name="status" id="status" required>
+          <option value="draft" <%= event && event.status === 'draft' ? 'selected' : '' %>>Draft</option>
+          <option value="published" <%= event && event.status === 'published' ? 'selected' : '' %>>Published</option>
+        </select>
+      </div>
+
+      <!-- input for the full price tickets quantity -->
+      <div class="mb-3">
+        <label for="full_price_quantity" class="form-label">Full Price Quantity</label>
+        <input type="number" class="form-control bg-light text-dark border-secondary" name="full_price_quantity" id="full_price_quantity" value="<%= event ? event.full_price_quantity : 0 %>" required>
+      </div>
+
+      <!-- input for the full price tickets amount -->
+      <div class="mb-3">
+        <label for="full_price_amount" class="form-label">Full Price Amount ($)</label>
+        <input type="number" step="0.01" class="form-control bg-light text-dark border-secondary" name="full_price_amount" id="full_price_amount" value="<%= event ? event.full_price_amount : 0.0 %>" required>
+      </div>
+
+      <!-- input for the concession tickets quantity -->
+      <div class="mb-3">
+        <label for="concession_quantity" class="form-label">Concession Quantity</label>
+        <input type="number" class="form-control bg-light text-dark border-secondary" name="concession_quantity" id="concession_quantity" value="<%= event ? event.concession_quantity : 0 %>" required>
+      </div>
+
+      <!-- input for the concession tickets amount -->
+      <div class="mb-4">
+        <label for="concession_amount" class="form-label">Concession Amount ($)</label>
+        <input type="number" step="0.01" class="form-control bg-light text-dark border-secondary" name="concession_amount" id="concession_amount" value="<%= event ? event.concession_amount : 0.0 %>" required>
+      </div>
+
+      <!-- submit button -->
+      <button type="submit" class="btn btn-success w-100 fw-bold"><%= event ? 'Update Event' : 'Create Event' %></button>
+    </form>
+
+    <!-- link to return back to the organiser home page -->
+    <div class="text-center mt-3">
+      <a href="/organiser/home" class="text-info text-decoration-none">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>
+<!-- end of my code -->

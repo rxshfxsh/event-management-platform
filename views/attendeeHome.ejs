@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Events</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+    <link rel="stylesheet" href="/assets-CSS/attendeeHomeStyle.css">
+</head>
+<!-- REFERENCES: https://www.w3schools.com/bootstrap5/ 
+    https://ejs.co/#docs
+    https://blog.logrocket.com/how-to-use-ejs-template-node-js-application/
+-->
+<!-- start of my code -->
+<body>
+  <main class="main-wrapper">
+    <div class="event-layout-container">
+    <!-- heading for the page -->
+    <h1 class="text-center mb-5">Available Events</h1>
+
+    <!-- checking here if event exists -->
+    <% if (events && events.length > 0) { %>
+
+        <!-- then, we sort the events by alphabetical order based on the organiser's username -->
+        <% events.sort((a, b) => a.username.localeCompare(b.username)); %>
+        <div class="row g-4">
+        <% events.forEach(event => { %>
+            <div class="col-12">
+            <div class="card shadow-sm horizontal-card d-flex flex-row align-items-center p-3">
+                <div class="flex-grow-1">
+
+                <!-- the event title will be linked with a link for attendees to go that respective event page -->
+                <h5 class="fw-bold mb-1">
+                    <a href="/attendee/event/<%= event.id %>" class="text-decoration-none text-primary">
+                    <%= event.title %>
+                    </a>
+                
+                <!-- the event gets listed with its organiser's name, date of the event, ticket prices and its last modified date -->
+                </h5>
+                <p class="mb-1"><strong>Organiser:</strong> <%= event.username %></p>
+                <p class="mb-1"><strong>Event Date:</strong> <%= new Date(event.event_date).toLocaleDateString() %></p>
+                <p class="mb-1">
+                    <strong>Full Price:</strong> $<%= event.full_price_amount.toFixed(2) %> |
+                    <strong>Concession:</strong> $<%= event.concession_amount.toFixed(2) %>
+                </p>
+                <small class="text-muted">Last Modified: <%= new Date(event.last_modified).toLocaleDateString() %></small>
+                </div>
+            </div>
+            </div>
+        <% }) %>
+        </div>
+    <!-- if there are no events, then this will be displayed -->
+    <% } else { %>
+        <p>No events are currently available.</p>
+    <% } %>
+    </div>
+
+    <div>
+        <!-- link to go back to the landing page -->
+        <a href="/" class="btn btn-outline-danger">← Back to Landing Page</a>
+    </div>
+  </main>
+</body>
+</html>
+<!-- end of my code -->

@@ -1,0 +1,49 @@
+/* START OF MY CODE */
+/*  RESET FOR THE BASE  */
+body {
+  font-family: 'Segoe UI', Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #2c3e50;
+  line-height: 1.6;
+}
+
+/*  STYLING FOR THE CONTAINER  */
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/*  STYLING FOR THE LOGIN/REGISTRATION BOX  */
+.login-box {
+  max-width: 400px;
+  margin: 80px auto;
+  padding: 30px 40px;
+  background-color: #1e1e2f !important;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  color: white;
+}
+
+/*  DARK STYLE FOR FORM INPUT  */
+.login-box input.form-control {
+  background-color: #2c2f4a;
+  color: #fff;
+  border: 1px solid #444;
+}
+
+.login-box input.form-control:focus {
+  background-color: #2c2f4a;
+  color: #fff;
+  border-color: #28a745;
+}
+
+/*  HOVER EFFECT FOR LINK (LOGIN/REGISTER)  */
+a.text-info:hover {
+  text-decoration: underline;
+}
+/* END OF MY CODE */

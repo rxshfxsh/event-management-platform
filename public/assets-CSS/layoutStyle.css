@@ -1,0 +1,69 @@
+/* START OF MY CODE */
+/* BACKGROUND STYLING */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: white;
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* CENTRALISING THE LAYOUT*/
+.main-wrapper {
+    text-align: center;
+}
+
+/* STYLE FOR TITLE */
+.title {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-top: 50px;
+    margin-bottom: 40px;
+}
+
+/* CONTAINER STYLING FOR THE PORTALS */
+.portal-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+/* STYLING FOR THE PORTAL BOX */
+.portal-box {
+    width: 250px;
+    height: 150px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.3rem;
+    font-weight: 600;
+    border-radius: 12px;
+    border: 3px solid;
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+/* HOVER EFFECT FOR THE PORTAL BOX */
+.portal-box:hover {
+    transform: scale(1.05);
+}
+
+/* TURQUOISE COLOUR FOR ORGANISER PORTAL BOX */
+.organiser-box {
+    background-color: #e6f4f1;
+    border-color: #1e7567;
+    color: #1e7567;
+}
+
+/* BLUE COLOUR FOR ATTENDEE PORTAL BOX */
+.attendee-box {
+    background-color: #e8ebff;
+    border-color: #3f51b5;
+    color: #3f51b5;
+}
+/* END OF MY CODE */

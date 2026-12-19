@@ -1,0 +1,45 @@
+/* START OF MY CODE */
+/* STYLING FOR THE PAGE BACKGROUND WITH THE FONT */
+body {
+  font-family: "Segoe UI", sans-serif;
+  background-color: #f9f9f9;
+  min-height: 100vh;
+  padding-top: 40px;
+}
+
+/* STYLING FOR THE CONTAINER TO APPEAR ROUNDED */
+.container {
+  width: 90%;
+  max-width: 800px;
+  border-radius: 12px;
+}
+
+/* BOLD STYLING FOR THE EVENT DETAILS */
+strong {
+  color: #2980b9;
+  font-weight: 600;
+}
+
+/* STYLING FOR THE BACK TO EVENTS LINK */
+a.back-link {
+  display: inline-block;
+  margin-top: 25px;
+  font-weight: bold;
+  color: #b92929;
+  text-decoration: none;
+}
+
+/* UNDERLINE WHEN WE HOVER ON THE LINK */
+a.back-link:hover {
+  text-decoration: underline;
+}
+
+/* BACKGROUND FOR THE EVENT CARD */
+.background-event{
+  background-color: #a3b4dc;
+  border-radius: 12px;
+  border: 1px solid #e3e3e3;
+  align-items: center;
+  padding: 20px;
+}
+/* END OF MY CODE */

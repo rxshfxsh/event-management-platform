@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= studioName %> - Organiser Home</title>
+  <link rel="stylesheet" href="/assets-CSS/organiserHomeStyle.css" />
+</head>
+<!-- REFERENCES: https://www.w3schools.com/bootstrap5/ 
+    https://ejs.co/#docs
+    https://blog.logrocket.com/how-to-use-ejs-template-node-js-application/
+-->
+<!-- start of my code -->
+<body>
+  <div class="container">
+
+    <!-- navigation links at the top right to go
+      to settings or create new event -->
+    <div class="top-right-links">
+      <a href="/organiser/settings">Settings</a>
+      <a href="/organiser/create">Create New Event</a>
+    </div>
+
+    <header>
+      <h1>Welcome to <%= studioName %></h1>
+      <p>Logged in as: <%= organiserName %></p>
+
+      <!-- logout button -->
+      <form action="/organiser/logout" method="POST" class="logout-button">
+        <button type="submit">Logout</button>
+      </form>
+    </header>
+
+    <div class="two-column">
+
+      <!-- events that has been published with 
+       title, date, full price, concession amount
+       capacity and last modified details & edit and delete button-->
+      <section class="event-column">
+        <h2>Published Events</h2>
+        <% if (publishedEvents.length === 0) { %>
+          <p>No published events yet.</p>
+        <% } else { %>
+          <% publishedEvents.forEach(event => { %>
+            <div class="event-card">
+              <strong><%= event.title %></strong><br>
+              Date: <%= new Date(event.event_date).toLocaleDateString() %><br>
+              Full Price: $<%= Number(event.full_price_amount).toFixed(2) %><br>
+              Concession: $<%= Number(event.concession_amount).toFixed(2) %><br>
+              Capacity: <%= event.capacity %><br>
+              Last Modified: <%= new Date(event.last_modified).toLocaleDateString() %><br>
+              <a href="/organiser/edit/<%= event.id %>" class="edit-button">Edit</a>
+              <form action="/organiser/delete/<%= event.id %>" method="POST" style="display:inline;">
+                <button type="submit" class="delete-button">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        <% } %>
+      </section>
+
+      <!-- draft events with 
+       title, date, full price, concession amount
+       capacity and last modified details 
+       & edit, publish and delete button-->
+      <section class="event-column">
+        <h2>Draft Events</h2>
+        <% if (draftEvents.length === 0) { %>
+          <p>No draft events yet. Start by creating one!</p>
+        <% } else { %>
+          <% draftEvents.forEach(event => { %>
+            <div class="event-card">
+              <strong><%= event.title %></strong><br>
+              Date: <%= new Date(event.event_date).toLocaleDateString() %><br>
+              Full Price: $<%= Number(event.full_price_amount).toFixed(2) %><br>
+              Concession: $<%= Number(event.concession_amount).toFixed(2) %><br>
+              Capacity: <%= event.capacity %><br>
+              Last Modified: <%= new Date(event.last_modified).toLocaleDateString() %><br>
+              <a href="/organiser/edit/<%= event.id %>" class="edit-button">Edit</a>
+              <form action="/organiser/publish/<%= event.id %>" method="POST" style="display:inline;">
+                <button class="btn-publish" type="submit">Publish</button>
+              </form>
+              <form action="/organiser/delete/<%= event.id %>" method="POST" style="display:inline;">
+                <button type="submit" class="delete-button">Delete</button>
+              </form>
+            </div>
+          <% }) %>
+        <% } %>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
+<!-- end of my code -->

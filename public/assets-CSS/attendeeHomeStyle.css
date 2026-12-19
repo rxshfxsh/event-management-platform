@@ -1,0 +1,38 @@
+/* START OF MY CODE */
+/* LAYOUT FOR MAIN PAGE - for centering content 
+and background */
+.main-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background-color: #f4f4f4;
+}
+
+/* CONTAINER STYLE FOR THE EVENT LISTINGS */
+.event-layout-container {
+  width: 90%;
+  max-width: 800px;
+  padding: 40px 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  margin-top: 40px;
+}
+
+/* STYLE FOR EACH EVENT CARD */
+.horizontal-card {
+  background-color: #a3b4dc;
+  border-radius: 12px;
+  border: 1px solid #e3e3e3;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  align-items: center;
+  padding: 20px;
+}
+
+/* HOVER EFFECT FOR EACH EVENT CARD */
+.horizontal-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.08);
+}
+/* END OF MY CODE */

@@ -1,0 +1,126 @@
+/* START OF MY CODE */
+/*  RESET FOR THE BASE  */
+body {
+  font-family: 'Segoe UI', Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #dfe6e9;
+}
+
+/*  STYLE FOR THE MAIN CONTAINER  */
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: 40px auto;
+  padding: 40px;
+  background-color: #1f2235;
+  border-radius: 16px;
+  position: relative;
+}
+
+/*  STYLE FOR THE HEADER  */
+h1 {
+  text-align: center;
+  font-size: 2.6em;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+p {
+  text-align: center;
+  font-size: 1.1em;
+  margin-bottom: 20px;
+  color: #b2bec3;
+}
+
+/*  STYLE FOR SECTION TITLES  */
+h2 {
+  margin-top: 40px;
+  color: #505de4;
+  font-size: 1.8em;
+}
+
+/*  STYLE FOR THE COLUMNS (EVENTS)  */
+.two-column {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.event-column {
+  flex: 1;
+  min-width: 300px;
+}
+
+/*  STYLE FOR THE EVENT CARD BOX  */
+.event-card {
+  background-color: #2c2e48;
+  border: 1px solid #3d3f5e;
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+
+/*  STYLE FOR BUTTONS  */
+button {
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+/*  STYLE FOR PUBLISH BUTTON  */
+.btn-publish {
+  background-color: #00b803;
+  color: white;
+  margin-right: 10px;
+}
+
+.btn-publish:hover {
+  background-color: #019875;
+}
+
+/*  STYLE FOR EDIT BUTTON  */
+.edit-button {
+  color: #578fb8;
+  padding: 4px 12px;
+  border-radius: 6px;
+  font-weight: bold;
+  text-decoration: none;
+  display: inline-block;
+  transition: background-color 0.3s ease;
+}
+
+/*  STYLE FOR DELETE BUTTON  */
+.delete-button {
+  background-color: #8f0606;
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #be4a4a;
+}
+
+/* STYLE FOR THE LINKS AT THE TOP RIGHT CORNER */
+.top-right-links {
+  position: absolute;
+  top: 20px;
+  right: 40px;
+}
+
+.top-right-links a {
+  font-weight: bold;
+  color: #0984e3;
+  text-decoration: none;
+  margin-left: 20px;
+}
+
+/* STYLE FOR LOGOUT BUTTON */
+.logout-button {
+  display: flex;
+  justify-content: center;
+}
+/* END OF MY CODE */
